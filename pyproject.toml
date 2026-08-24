@@ -22,8 +22,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/adityajain/mygraphify"
-Repository = "https://github.com/adityajain/mygraphify"
+Homepage = "https://github.com/Adityaj0/mygraphify"
+Repository = "https://github.com/Adityaj0/mygraphify"
 
 [project.scripts]
 mygraphify = "mygraphify.cli:main"
