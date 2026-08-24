@@ -39,6 +39,33 @@ Each `build` writes three files to `<path>/mygraphify-out/`:
 - `GRAPH_REPORT.md` — god nodes, communities, surprising cross-community connections, suggested questions
 - `graph.html` — a self-contained interactive force-directed visualization (open it in a browser, no server needed)
 
+## Use it from an AI assistant automatically (MCP)
+
+Installing `mygraphify` also installs an MCP server (`mygraphify-mcp`), so any
+MCP-compatible AI assistant — Claude Code, Claude Desktop, etc. — can call
+`mygraphify_query` / `mygraphify_explain` / `mygraphify_path` directly instead
+of grepping or reading whole files into its own context. This is what makes
+"the assistant traverses the graph instead of grepping" happen automatically,
+rather than requiring you to tell it to shell out to the CLI each time.
+
+Add to your MCP client config (e.g. Claude Code's `.mcp.json`, or Claude
+Desktop's `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "mygraphify": {
+      "command": "mygraphify-mcp"
+    }
+  }
+}
+```
+
+Exposed tools: `mygraphify_build`, `mygraphify_query`, `mygraphify_explain`,
+`mygraphify_path`, `mygraphify_god_nodes`, `mygraphify_overview`. The
+assistant calls `mygraphify_build` once per repo, then prefers the others
+over reading files directly.
+
 ## How it works
 
 1. **Detect** — walks the directory, skips `node_modules`/`.git`/generated files, and skips any single code file over 500KB (almost always generated/vendored code, not hand-written logic).

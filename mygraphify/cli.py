@@ -157,7 +157,7 @@ def cmd_benchmark(args: argparse.Namespace) -> None:
 
     overall = round((1 - total_graph / total_naive) * 100, 1) if total_naive else 0.0
     print(f"\nOverall token reduction across {len(result['rows'])} questions: {overall}%")
-    print("(approximate token counts: chars/4, not a real tokenizer — relative comparison only)")
+    print("(token counts via tiktoken cl100k_base — a real BPE tokenizer)")
 
 
 def main() -> None:
